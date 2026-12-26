@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FileSure Company Search — Former-Name Match & Zero Recovery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Bar (Exact Shell Parity) -->
+  <header class="border-b border-border-subtle bg-surface shrink-0">
+    <div class="max-w-[1440px] mx-auto px-xl h-14 flex items-center justify-between">
+      <div class="flex items-center gap-md">
+        <a href="#" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#9333EA"/>
+            <path d="M7 7.5H17M7 12H14.5M7 16.5H11" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">FileSure</span>
+        </a>
+        <span class="h-4 w-px bg-border-subtle" aria-hidden="true"></span>
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center rounded-sm border border-border-subtle bg-surface-subtle px-sm py-xs text-on-surface-variant">
+          <span class="font-label text-label-xs tabular-nums" data-design-text-token="label-xs">600 MCA records</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-lg">
+        <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">filesure.in</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search & Filter Band -->
+  <section class="border-b border-border-subtle bg-surface-subtle/60 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-xl py-lg flex flex-col gap-md">
+      <div class="flex flex-wrap items-center gap-md">
+        <div
+          data-component-id="input-field-icon"
+          data-component-type="input-field"
+          data-component-variant="with-icon"
+          class="flex-1 min-w-[420px] flex items-center gap-md rounded-md border border-border-strong bg-surface px-lg py-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15"
+        >
+          <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">search</span>
+          <input
+            type="search"
+            value="Everline Foods"
+            aria-label="Search 600 companies by name, former name, or 21-char CIN"
+            placeholder="Search 600 companies by name, former name, or 21-char CIN..."
+            class="w-full border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:ring-0"
+          >
+          <button
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Clear search query"
+            class="inline-flex h-6 w-6 items-center justify-center rounded-sm text-on-surface-muted hover:bg-surface-muted hover:text-on-surface"
+          >
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          </button>
+          <kbd class="inline-flex items-center rounded-xs border border-border-subtle bg-surface-subtle px-sm py-xs font-mono text-mono-sm text-on-surface-muted shrink-0">/</kbd>
+        </div>
+      </div>
+
+      <!-- Single-Row Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center gap-sm">
+          <div class="relative inline-flex items-center">
+            <select aria-label="Filter by State" class="appearance-none rounded border border-border-subtle bg-surface pl-md pr-2xl py-xs font-label text-label-sm text-on-surface focus:border-primary focus:outline-none">
+              <option value="all">All States (600)</option>
+              <option value="WB">West Bengal (57)</option>
+              <option value="KA">Karnataka (62)</option>
+            </select>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted pointer-events-none absolute right-sm" aria-hidden="true">expand_more</span>
+          </div>
+          <span class="h-4 w-px bg-border-subtle mx-xs" aria-hidden="true"></span>
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center gap-xs rounded-full border border-primary bg-primary-container px-md py-xs text-on-primary-container">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">All</span>
+            <span class="font-label text-label-xs tabular-nums" data-design-text-token="label-xs">600</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-xs rounded-full border border-border-subtle bg-surface px-md py-xs text-on-surface-variant">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+            <span class="font-label text-label-xs tabular-nums text-on-surface-muted" data-design-text-token="label-xs">339</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-xs rounded-full border border-border-subtle bg-surface px-md py-xs text-on-surface-variant">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Amalgamated</span>
+            <span class="font-label text-label-xs tabular-nums text-on-surface-muted" data-design-text-token="label-xs">91</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-xs rounded-full border border-border-subtle bg-surface px-md py-xs text-on-surface-variant">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Under Liquidation</span>
+            <span class="font-label text-label-xs tabular-nums text-on-surface-muted" data-design-text-token="label-xs">85</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-xs rounded-full border border-border-subtle bg-surface px-md py-xs text-on-surface-variant">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Strike Off</span>
+            <span class="font-label text-label-xs tabular-nums text-on-surface-muted" data-design-text-token="label-xs">85</span>
+          </button>
+        </div>
+        <button type="button" class="font-label text-label-sm text-on-surface-muted hover:text-primary">Reset filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Two-Showcase Grid -->
+  <main class="max-w-[1440px] w-full mx-auto px-xl py-xl flex-1 grid grid-cols-12 gap-xl items-start">
+
+    <!-- (a) Former-Name Match & Near-Twin Disambiguation (7 cols) -->
+    <section class="col-span-7 flex flex-col gap-lg">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-label text-label-xs uppercase tracking-wider text-on-surface-muted" data-design-text-token="label-xs">State A · Historical Lineage &amp; Typo Recovery</span>
+          <h1 class="font-headline text-headline-md text-on-surface mt-xs" data-design-text-token="headline-md">Former-Name &amp; Near-Twin Matches</h1>
+        </div>
+      </div>
+
+      <!-- Former-Name Match Card -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="rounded-md border border-primary bg-primary-container/20 p-lg flex flex-col gap-sm"
+      >
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex flex-wrap items-center gap-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Quillon Agro India Private Limited</h2>
+              <span data-component-id="badge-former-match" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center rounded-sm bg-highlight-former-bg px-sm py-xs text-on-highlight-former-bg">
+                <span class="font-label text-label-xs" data-design-text-token="label-xs">Matched former name</span>
+              </span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Formerly: <mark class="rounded-xs bg-highlight-former-bg px-xs py-0.5 font-medium text-on-highlight-former-bg">Everline Foods Pvt Ltd</mark>
+            </p>
+            <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant mt-xs" data-design-text-token="mono-sm">U91543WB1991PTC100411</span>
+          </div>
+          <span data-component-id="badge-status-active" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs rounded-full border border-status-active-border bg-status-active-bg px-sm py-xs text-on-status-active-bg shrink-0">
+            <span class="h-1.5 w-1.5 rounded-full bg-on-status-active-bg" aria-hidden="true"></span>
+            <span class="font-label text-label-xs" data-design-text-token="label-xs">Active</span>
+          </span>
+        </div>
+        <div class="pt-sm border-t border-border-subtle flex items-center justify-between text-body-sm text-on-surface-variant">
+          <div class="flex items-center gap-lg">
+            <span data-design-text-token="body-sm">West Bengal</span>
+            <span class="tabular-nums" data-design-text-token="body-sm">Inc. 04 Oct 1991</span>
+          </div>
+          <span class="font-label text-label-sm tabular-nums text-on-surface" data-design-text-token="label-sm">₹4.74 Cr</span>
+        </div>
+      </article>
+
+      <!-- Near-Twin Same-State Disambiguation Block -->
+      <div class="rounded-lg border border-border-subtle bg-surface-subtle p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">spellcheck</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Typo query “vasundhara agro” → 2 same-state near-twins in Karnataka</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-md items-stretch">
+          <!-- Near-twin 1: PLC -->
+          <article class="rounded-md border border-border-subtle bg-surface p-md flex flex-col justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vasundhra Agro India Limited</h3>
+                <span class="inline-flex items-center rounded-full border border-status-active-border bg-status-active-bg px-sm py-xs font-label text-label-xs text-on-status-active-bg shrink-0" data-design-text-token="label-xs">Active</span>
+              </div>
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant" data-design-text-token="mono-sm">U32382KA2017PLC106987</span>
+            </div>
+            <div class="pt-sm border-t border-border-subtle flex items-center justify-between text-body-sm text-on-surface-variant">
+              <span>Karnataka · Public (PLC)</span>
+              <span class="font-label text-label-sm tabular-nums text-on-surface" data-design-text-token="label-sm">₹3.30 Cr</span>
+            </div>
+          </article>
+
+          <!-- Near-twin 2: PTC -->
+          <article class="rounded-md border border-border-subtle bg-surface p-md flex flex-col justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vasundhra Agro Private Limited</h3>
+                <span class="inline-flex items-center rounded-full border border-status-active-border bg-status-active-bg px-sm py-xs font-label text-label-xs text-on-status-active-bg shrink-0" data-design-text-token="label-xs">Active</span>
+              </div>
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant" data-design-text-token="mono-sm">U74772KA2005PTC106850</span>
+            </div>
+            <div class="pt-sm border-t border-border-subtle flex items-center justify-between text-body-sm text-on-surface-variant">
+              <span>Karnataka · Private (PTC)</span>
+              <span class="font-label text-label-sm tabular-nums text-on-surface" data-design-text-token="label-sm">₹1.81 Cr</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- (b) Filter-Hidden Zero Recovery View (5 cols) -->
+    <section class="col-span-5 flex flex-col gap-lg">
+      <div>
+        <span class="font-label text-label-xs uppercase tracking-wider text-on-surface-muted" data-design-text-token="label-xs">State B · Filter-Hidden Zero Recovery</span>
+        <h2 class="font-headline text-headline-md text-on-surface mt-xs" data-design-text-token="headline-md">Zero-Result Filter Recovery</h2>
+      </div>
+
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="rounded-lg border border-border-subtle bg-surface p-2xl flex flex-col items-center text-center gap-md"
+      >
+        <div class="h-12 w-12 rounded-full border border-border-subtle bg-surface-subtle flex items-center justify-center text-on-surface-muted">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">filter_alt_off</span>
+        </div>
+
+        <div class="flex flex-col gap-xs max-w-sm">
+          <h3 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">
+            No results for ‘Everline Foods’ with Status: Strike Off
+          </h3>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            The active status filter is hiding 1 matching company in the MCA dataset.
+          </p>
+        </div>
+
+        <!-- Active Restrictive Filter Token -->
+        <div class="flex items-center gap-sm">
+          <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-xs rounded-full border border-status-strikeoff-border bg-status-strikeoff-bg pl-md pr-xs py-xs text-on-status-strikeoff-bg">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Status: Strike Off</span>
+            <button type="button" aria-label="Remove Status: Strike Off" class="inline-flex h-5 w-5 items-center justify-center rounded-full hover:bg-surface/60">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            </button>
+          </span>
+        </div>
+
+        <!-- Primary Recovery CTA -->
+        <div class="flex flex-col items-center gap-md w-full pt-sm">
+          <button
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-sm rounded bg-primary px-lg py-md text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span class="font-label text-label-md" data-design-text-token="label-md">Clear Status filter (1 match found)</span>
+          </button>
+
+          <div class="flex items-center gap-sm">
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Switch directly to:</span>
+            <button type="button" class="inline-flex items-center gap-xs rounded-full border border-status-active-border bg-status-active-bg px-md py-xs text-on-status-active-bg hover:border-primary transition-colors duration-state-change ease-state-change">
+              <span class="h-1.5 w-1.5 rounded-full bg-on-status-active-bg" aria-hidden="true"></span>
+              <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Active (1)</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+</body>
+</html>

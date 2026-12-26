@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FileSure Company Search — Desktop Search & Dossier Inspector</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Bar -->
+  <header class="border-b border-border-subtle bg-surface shrink-0">
+    <div class="max-w-[1440px] mx-auto px-xl h-14 flex items-center justify-between">
+      <div class="flex items-center gap-md">
+        <a href="#" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#9333EA"/>
+            <path d="M7 7.5H17M7 12H14.5M7 16.5H11" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">FileSure</span>
+        </a>
+        <span class="h-4 w-px bg-border-subtle" aria-hidden="true"></span>
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center rounded-sm border border-border-subtle bg-surface-subtle px-sm py-xs text-on-surface-variant">
+          <span class="font-label text-label-xs tabular-nums" data-design-text-token="label-xs">600 MCA records</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-lg">
+        <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">filesure.in</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search & Filter Band -->
+  <section class="border-b border-border-subtle bg-surface-subtle/60 shrink-0">
+    <div class="max-w-[1440px] mx-auto px-xl py-lg flex flex-col gap-md">
+
+      <!-- Search Row + Detected CIN Bar -->
+      <div class="flex flex-wrap items-center gap-md">
+        <div
+          data-component-id="input-field-icon"
+          data-component-type="input-field"
+          data-component-variant="with-icon"
+          class="flex-1 min-w-[420px] flex items-center gap-md rounded-md border border-border-strong bg-surface px-lg py-sm focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15"
+        >
+          <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">search</span>
+          <input
+            id="hero-search"
+            type="search"
+            value="Parvatiya Trading"
+            aria-label="Search 600 companies by name, former name, or 21-char CIN"
+            placeholder="Search 600 companies by name, former name, or 21-char CIN..."
+            class="w-full border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:outline-none focus:ring-0"
+          >
+          <button
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Clear search query"
+            class="inline-flex h-6 w-6 items-center justify-center rounded-sm text-on-surface-muted hover:bg-surface-muted hover:text-on-surface"
+          >
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          </button>
+          <kbd class="inline-flex items-center rounded-xs border border-border-subtle bg-surface-subtle px-sm py-xs font-mono text-mono-sm text-on-surface-muted shrink-0">/</kbd>
+          <kbd class="inline-flex items-center rounded-xs border border-border-subtle bg-surface-subtle px-sm py-xs font-mono text-mono-sm text-on-surface-muted shrink-0">⌘K</kbd>
+        </div>
+
+        <!-- Inline Paste / CIN Detection Bar -->
+        <button
+          data-component-id="chip-with-icon"
+          data-component-type="chip"
+          data-component-variant="with-icon"
+          type="button"
+          class="inline-flex items-center gap-sm rounded-md border border-primary/30 bg-primary-container px-md py-sm text-on-primary-container transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">manage_search</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Search detected CIN</span>
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">U77625KA1992PTC100548</span>
+        </button>
+      </div>
+
+      <!-- Example Query Chips -->
+      <div class="flex flex-wrap items-center gap-sm">
+        <span class="font-label text-label-xs text-on-surface-muted mr-xs" data-design-text-token="label-xs">Try:</span>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-xs rounded-sm border border-border-subtle bg-surface px-sm py-xs text-on-surface-variant hover:border-border-strong hover:text-on-surface">
+          <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">CIN:</span>
+          <span class="font-mono text-mono-sm tabular-nums text-on-surface" data-design-text-token="mono-sm">U77625KA1992PTC100548</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-xs rounded-sm border border-primary bg-primary-container px-sm py-xs text-on-primary-container">
+          <span class="font-label text-label-xs" data-design-text-token="label-xs">Duplicate:</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Parvatiya Trading Private Limited</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-xs rounded-sm border border-border-subtle bg-surface px-sm py-xs text-on-surface-variant hover:border-border-strong hover:text-on-surface">
+          <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Former name:</span>
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Everline Foods</span>
+        </button>
+        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-xs rounded-sm border border-border-subtle bg-surface px-sm py-xs text-on-surface-variant hover:border-border-strong hover:text-on-surface">
+          <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Typo:</span>
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">vasundhara agro</span>
+        </button>
+      </div>
+
+      <!-- Single-Row Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-md pt-xs">
+        <div class="flex flex-wrap items-center gap-sm">
+          <!-- State Dropdown (Single Chevron) -->
+          <div class="relative inline-flex items-center">
+            <select
+              aria-label="Filter by State"
+              class="appearance-none rounded border border-border-subtle bg-surface pl-md pr-2xl py-xs font-label text-label-sm text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer"
+            >
+              <option value="all">All States (600)</option>
+              <option value="DL">Delhi (70)</option>
+              <option value="UP">Uttar Pradesh (70)</option>
+              <option value="GJ">Gujarat (67)</option>
+              <option value="RJ">Rajasthan (65)</option>
+              <option value="KA">Karnataka (62)</option>
+              <option value="MH">Maharashtra (60)</option>
+              <option value="WB">West Bengal (57)</option>
+              <option value="TN">Tamil Nadu (52)</option>
+              <option value="KL">Kerala (52)</option>
+              <option value="TG">Telangana (45)</option>
+            </select>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted pointer-events-none absolute right-sm" aria-hidden="true">expand_more</span>
+          </div>
+
+          <span class="h-4 w-px bg-border-subtle mx-xs" aria-hidden="true"></span>
+
+          <!-- 5 Status Pills -->
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center gap-xs rounded-full border border-primary bg-primary-container px-md py-xs text-on-primary-container">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">All</span>
+            <span class="font-label text-label-xs tabular-nums" data-design-text-token="label-xs">600</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-xs rounded-full border border-border-subtle bg-surface px-md py-xs text-on-surface-variant hover:border-border-strong hover:text-on-surface">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+            <span class="font-label text-label-xs tabular-nums text-on-surface-muted" data-design-text-token="label-xs">339</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-xs rounded-full border border-border-subtle bg-surface px-md py-xs text-on-surface-variant hover:border-border-strong hover:text-on-surface">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Amalgamated</span>
+            <span class="font-label text-label-xs tabular-nums text-on-surface-muted" data-design-text-token="label-xs">91</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-xs rounded-full border border-border-subtle bg-surface px-md py-xs text-on-surface-variant hover:border-border-strong hover:text-on-surface">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Under Liquidation</span>
+            <span class="font-label text-label-xs tabular-nums text-on-surface-muted" data-design-text-token="label-xs">85</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center gap-xs rounded-full border border-border-subtle bg-surface px-md py-xs text-on-surface-variant hover:border-border-strong hover:text-on-surface">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Strike Off</span>
+            <span class="font-label text-label-xs tabular-nums text-on-surface-muted" data-design-text-token="label-xs">85</span>
+          </button>
+        </div>
+
+        <button type="button" class="font-label text-label-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change ease-state-change">
+          Reset filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Split Workspace -->
+  <main class="max-w-[1440px] w-full mx-auto px-xl py-lg flex-1 grid grid-cols-12 gap-xl items-start">
+
+    <!-- Left Results Column (7 cols) -->
+    <div class="col-span-7 flex flex-col gap-md">
+
+      <!-- Disambiguation Banner -->
+      <div class="flex items-center justify-between gap-md rounded-md border border-border-subtle bg-surface-subtle px-md py-sm">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">info</span>
+          <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+            <strong class="font-semibold">5 entities</strong> match “Parvatiya Trading” across 4 states — verify CIN &amp; RoC before filing.
+          </p>
+        </div>
+        <span class="font-label text-label-xs tabular-nums text-on-surface-muted shrink-0" data-design-text-token="label-xs">5 of 600</span>
+      </div>
+
+      <!-- Result Card 1 (Selected) -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="rounded-md border border-primary bg-primary-container/25 px-lg py-md cursor-pointer"
+      >
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Parvatiya Trading Private Limited</h2>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant" data-design-text-token="mono-sm">U77625KA1992PTC100548</span>
+              <button type="button" onclick="copyCin(this, 'U77625KA1992PTC100548')" class="inline-flex items-center gap-xs rounded-xs border border-border-subtle bg-surface px-xs py-0.5 font-label text-label-xs text-on-surface-variant hover:border-border-strong hover:text-on-surface">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">content_copy</span>
+                <span>Copy CIN</span>
+              </button>
+            </div>
+          </div>
+          <span data-component-id="badge-status-active" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs rounded-full border border-status-active-border bg-status-active-bg px-sm py-xs text-on-status-active-bg shrink-0">
+            <span class="h-1.5 w-1.5 rounded-full bg-on-status-active-bg" aria-hidden="true"></span>
+            <span class="font-label text-label-xs" data-design-text-token="label-xs">Active</span>
+          </span>
+        </div>
+        <div class="mt-sm pt-sm border-t border-border-subtle/70 flex items-center justify-between text-body-sm text-on-surface-variant">
+          <div class="flex items-center gap-lg">
+            <span data-design-text-token="body-sm">Karnataka</span>
+            <span class="tabular-nums" data-design-text-token="body-sm">Inc. 08 Aug 1992</span>
+          </div>
+          <span class="font-label text-label-sm tabular-nums text-on-surface" data-design-text-token="label-sm">₹4.67 Cr</span>
+        </div>
+      </article>
+
+      <!-- Result Card 2 -->
+      <article
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="rounded-md border border-border-subtle bg-surface px-lg py-md hover:border-border-strong hover:bg-surface-subtle transition-colors duration-state-change ease-state-change cursor-pointer"
+      >
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Parvatiya Trading Private Limited</h2>
+            <div class="flex items-center gap-sm">
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant" data-design-text-token="mono-sm">U42326GJ1987PTC107946</span>
+              <button type="button" onclick="copyCin(this, 'U42326GJ1987PTC107946')" class="inline-flex items-center gap-xs rounded-xs border border-border-subtle bg-surface px-xs py-0.5 font-label text-label-xs text-on-surface-variant hover:border-border-strong hover:text-on-surface">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">content_copy</span>
+                <span>Copy CIN</span>
+              </button>
+            </div>
+          </div>
+          <span data-component-id="badge-status-active" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs rounded-full border border-status-active-border bg-status-active-bg px-sm py-xs text-on-status-active-bg shrink-0">
+            <span class="h-1.5 w-1.5 rounded-full bg-on-status-active-bg" aria-hidden="true"></span>
+            <span class="font-label text-label-xs" data-design-text-token="label-xs">Active</span>
+          </span>
+        </div>
+        <div class="mt-sm pt-sm border-t border-border-subtle/70 flex items-center justify-between text-body-sm text-on-surface-variant">
+          <div class="flex items-center gap-lg">
+            <span data-design-text-token="body-sm">Gujarat</span>
+            <span class="tabular-nums" data-design-text-token="body-sm">Inc. 17 Nov 1987</span>
+          </div>
+          <span class="font-label text-label-sm tabular-nums text-on-surface" data-design-text-token="label-sm">₹4.26 Cr</span>
+        </div>
+      </article>
+
+      <!-- Result Card 3 -->
+      <article
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="rounded-md border border-border-subtle bg-surface px-lg py-md hover:border-border-strong hover:bg-surface-subtle transition-colors duration-state-change ease-state-change cursor-pointer"
+      >
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Parvatiya Trading Private Limited</h2>
+            <div class="flex items-center gap-sm">
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant" data-design-text-token="mono-sm">U77445KL2011PTC134935</span>
+              <button type="button" onclick="copyCin(this, 'U77445KL2011PTC134935')" class="inline-flex items-center gap-xs rounded-xs border border-border-subtle bg-surface px-xs py-0.5 font-label text-label-xs text-on-surface-variant hover:border-border-strong hover:text-on-surface">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">content_copy</span>
+                <span>Copy CIN</span>
+              </button>
+            </div>
+          </div>
+          <span data-component-id="badge-status-amalgamated" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs rounded-full border border-status-amalgamated-border bg-status-amalgamated-bg px-sm py-xs text-on-status-amalgamated-bg shrink-0">
+            <span class="h-1.5 w-1.5 rounded-full bg-on-status-amalgamated-bg" aria-hidden="true"></span>
+            <span class="font-label text-label-xs" data-design-text-token="label-xs">Amalgamated</span>
+          </span>
+        </div>
+        <div class="mt-sm pt-sm border-t border-border-subtle/70 flex items-center justify-between text-body-sm text-on-surface-variant">
+          <div class="flex items-center gap-lg">
+            <span data-design-text-token="body-sm">Kerala</span>
+            <span class="tabular-nums" data-design-text-token="body-sm">Inc. 19 Oct 2011</span>
+          </div>
+          <span class="font-label text-label-sm tabular-nums text-on-surface" data-design-text-token="label-sm">₹2.43 Cr</span>
+        </div>
+      </article>
+
+      <!-- Result Card 4 -->
+      <article
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="rounded-md border border-border-subtle bg-surface px-lg py-md hover:border-border-strong hover:bg-surface-subtle transition-colors duration-state-change ease-state-change cursor-pointer"
+      >
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Parvatiya Trading Private Limited</h2>
+            <div class="flex items-center gap-sm">
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant" data-design-text-token="mono-sm">U32060KA1993PTC130414</span>
+              <button type="button" onclick="copyCin(this, 'U32060KA1993PTC130414')" class="inline-flex items-center gap-xs rounded-xs border border-border-subtle bg-surface px-xs py-0.5 font-label text-label-xs text-on-surface-variant hover:border-border-strong hover:text-on-surface">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">content_copy</span>
+                <span>Copy CIN</span>
+              </button>
+            </div>
+          </div>
+          <span data-component-id="badge-status-strikeoff" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs rounded-full border border-status-strikeoff-border bg-status-strikeoff-bg px-sm py-xs text-on-status-strikeoff-bg shrink-0">
+            <span class="h-1.5 w-1.5 rounded-full bg-on-status-strikeoff-bg" aria-hidden="true"></span>
+            <span class="font-label text-label-xs" data-design-text-token="label-xs">Strike Off</span>
+          </span>
+        </div>
+        <div class="mt-sm pt-sm border-t border-border-subtle/70 flex items-center justify-between text-body-sm text-on-surface-variant">
+          <div class="flex items-center gap-lg">
+            <span data-design-text-token="body-sm">Karnataka</span>
+            <span class="tabular-nums" data-design-text-token="body-sm">Inc. 17 May 1993</span>
+          </div>
+          <span class="font-label text-label-sm tabular-nums text-on-surface" data-design-text-token="label-sm">₹40 L</span>
+        </div>
+      </article>
+
+      <!-- Result Card 5 -->
+      <article
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="rounded-md border border-border-subtle bg-surface px-lg py-md hover:border-border-strong hover:bg-surface-subtle transition-colors duration-state-change ease-state-change cursor-pointer"
+      >
+        <div class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Parvatiya Trading (India) Private Limited</h2>
+            <div class="flex items-center gap-sm">
+              <span class="font-mono text-mono-sm tabular-nums text-on-surface-variant" data-design-text-token="mono-sm">U89253WB2024PTC177131</span>
+              <button type="button" onclick="copyCin(this, 'U89253WB2024PTC177131')" class="inline-flex items-center gap-xs rounded-xs border border-border-subtle bg-surface px-xs py-0.5 font-label text-label-xs text-on-surface-variant hover:border-border-strong hover:text-on-surface">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">content_copy</span>
+                <span>Copy CIN</span>
+              </button>
+            </div>
+          </div>
+          <span data-component-id="badge-status-strikeoff" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs rounded-full border border-status-strikeoff-border bg-status-strikeoff-bg px-sm py-xs text-on-status-strikeoff-bg shrink-0">
+            <span class="h-1.5 w-1.5 rounded-full bg-on-status-strikeoff-bg" aria-hidden="true"></span>
+            <span class="font-label text-label-xs" data-design-text-token="label-xs">Strike Off</span>
+          </span>
+        </div>
+        <div class="mt-sm pt-sm border-t border-border-subtle/70 flex items-center justify-between text-body-sm text-on-surface-variant">
+          <div class="flex items-center gap-lg">
+            <span data-design-text-token="body-sm">West Bengal</span>
+            <span class="tabular-nums" data-design-text-token="body-sm">Inc. 10 Sep 2024</span>
+          </div>
+          <span class="font-label text-label-sm tabular-nums text-on-surface" data-design-text-token="label-sm">₹78 L</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Right-Side Company Dossier Inspector (5 cols) -->
+    <aside class="col-span-5 rounded-lg border border-border-subtle bg-surface flex flex-col">
+      <!-- Inspector Header -->
+      <div class="p-lg border-b border-border-subtle flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div>
+            <span class="font-label text-label-xs uppercase tracking-wider text-on-surface-muted" data-design-text-token="label-xs">Company Dossier</span>
+            <h2 class="font-headline text-headline-md text-on-surface mt-xs" data-design-text-token="headline-md">Parvatiya Trading Private Limited</h2>
+          </div>
+          <span data-component-id="badge-status-active" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs rounded-full border border-status-active-border bg-status-active-bg px-sm py-xs text-on-status-active-bg shrink-0">
+            <span class="h-1.5 w-1.5 rounded-full bg-on-status-active-bg" aria-hidden="true"></span>
+            <span class="font-label text-label-xs" data-design-text-token="label-xs">Active</span>
+          </span>
+        </div>
+
+        <!-- 1-click Copy Actions -->
+        <div class="flex items-center gap-sm">
+          <button
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            type="button"
+            onclick="copyCin(this, 'U77625KA1992PTC100548')"
+            class="flex-1 inline-flex items-center justify-center gap-xs rounded border border-border-subtle bg-surface px-md py-sm text-on-surface hover:bg-surface-subtle hover:border-border-strong transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Copy CIN</span>
+          </button>
+          <button
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="flex-1 inline-flex items-center justify-center gap-xs rounded border border-border-subtle bg-surface px-md py-sm text-on-surface hover:bg-surface-subtle hover:border-border-strong transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-[15px] text-on-surface-variant" aria-hidden="true">description</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Copy Entity Summary</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented 21-Char CIN Decoder -->
+      <div class="p-lg border-b border-border-subtle bg-surface-subtle/50">
+        <div class="flex items-center justify-between mb-sm">
+          <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">21-Char CIN Decoder</span>
+          <span class="font-mono text-mono-sm tabular-nums text-primary" data-design-text-token="mono-sm">U77625KA1992PTC100548</span>
+        </div>
+        <div class="grid grid-cols-6 gap-xs">
+          <div class="rounded-sm border border-border-subtle bg-surface p-sm flex flex-col gap-0.5">
+            <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">U</span>
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Unlisted</span>
+          </div>
+          <div class="rounded-sm border border-border-subtle bg-surface p-sm flex flex-col gap-0.5">
+            <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">77625</span>
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">NIC Code</span>
+          </div>
+          <div class="rounded-sm border border-border-subtle bg-surface p-sm flex flex-col gap-0.5">
+            <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">KA</span>
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">KA RoC</span>
+          </div>
+          <div class="rounded-sm border border-border-subtle bg-surface p-sm flex flex-col gap-0.5">
+            <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">1992</span>
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Inc. Year</span>
+          </div>
+          <div class="rounded-sm border border-border-subtle bg-surface p-sm flex flex-col gap-0.5">
+            <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">PTC</span>
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Pvt Ltd</span>
+          </div>
+          <div class="rounded-sm border border-border-subtle bg-surface p-sm flex flex-col gap-0.5">
+            <span class="font-mono text-mono-md tabular-nums text-on-surface" data-design-text-token="mono-md">100548</span>
+            <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Reg. No.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Metrics: Incorporation & Paid-Up Capital -->
+      <div class="p-lg border-b border-border-subtle grid grid-cols-2 gap-lg">
+        <div>
+          <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Incorporation Date</span>
+          <p class="font-title text-title-md tabular-nums text-on-surface mt-xs" data-design-text-token="title-md">08 Aug 1992</p>
+          <p class="font-body text-body-sm tabular-nums text-on-surface-variant" data-design-text-token="body-sm">Company age: 34 yrs</p>
+        </div>
+        <div>
+          <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Paid-Up Capital</span>
+          <div class="flex items-baseline gap-sm mt-xs">
+            <p class="font-title text-title-md tabular-nums text-on-surface" data-design-text-token="title-md">₹4.67 Cr</p>
+            <span class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">₹4,67,00,000</span>
+          </div>
+          <div class="mt-sm flex flex-col gap-xs">
+            <div class="h-1.5 w-full rounded-full bg-surface-muted overflow-hidden">
+              <div class="h-full rounded-full bg-primary" style="width: 93.4%;"></div>
+            </div>
+            <span class="font-label text-label-xs tabular-nums text-on-surface-muted" data-design-text-token="label-xs">93% of ₹5 Cr dataset max</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related / Duplicate-Name Entities -->
+      <div class="p-lg flex-1 flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-xs text-on-surface-muted" data-design-text-token="label-xs">Duplicate-Name Entities Across States (4)</span>
+        </div>
+        <div class="flex flex-col divide-y divide-border-subtle border border-border-subtle rounded-md">
+          <button type="button" class="flex items-center justify-between px-md py-sm text-left hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <div>
+              <p class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Gujarat · Active</p>
+              <p class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">U42326GJ1987PTC107946</p>
+            </div>
+            <span class="font-label text-label-xs text-primary" data-design-text-token="label-xs">Inspect →</span>
+          </button>
+          <button type="button" class="flex items-center justify-between px-md py-sm text-left hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <div>
+              <p class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Kerala · Amalgamated</p>
+              <p class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">U77445KL2011PTC134935</p>
+            </div>
+            <span class="font-label text-label-xs text-primary" data-design-text-token="label-xs">Inspect →</span>
+          </button>
+          <button type="button" class="flex items-center justify-between px-md py-sm text-left hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <div>
+              <p class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Karnataka · Strike Off</p>
+              <p class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">U32060KA1993PTC130414</p>
+            </div>
+            <span class="font-label text-label-xs text-primary" data-design-text-token="label-xs">Inspect →</span>
+          </button>
+          <button type="button" class="flex items-center justify-between px-md py-sm text-left hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+            <div>
+              <p class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">West Bengal · Strike Off</p>
+              <p class="font-mono text-mono-sm tabular-nums text-on-surface-muted" data-design-text-token="mono-sm">U89253WB2024PTC177131</p>
+            </div>
+            <span class="font-label text-label-xs text-primary" data-design-text-token="label-xs">Inspect →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Keyboard Hints -->
+      <div class="px-lg py-sm border-t border-border-subtle bg-surface-subtle flex items-center justify-between text-on-surface-muted">
+        <div class="flex items-center gap-md font-label text-label-xs">
+          <span><kbd class="font-mono border border-border-subtle bg-surface px-xs rounded-xs">/</kbd> Search</span>
+          <span><kbd class="font-mono border border-border-subtle bg-surface px-xs rounded-xs">↑↓</kbd> Navigate</span>
+          <span><kbd class="font-mono border border-border-subtle bg-surface px-xs rounded-xs">Enter</kbd> Inspect</span>
+          <span><kbd class="font-mono border border-border-subtle bg-surface px-xs rounded-xs">Esc</kbd> Clear</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    function copyCin(btn, cin) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try { navigator.clipboard.writeText(cin); } catch (e) {}
+      }
+      const prev = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined text-[13px] text-on-status-active-bg" aria-hidden="true">check</span><span class="text-on-status-active-bg">Copied</span>';
+      setTimeout(() => { btn.innerHTML = prev; }, 1400);
+    }
+  </script>
+</body>
+</html>

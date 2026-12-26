@@ -317,7 +317,7 @@ export default function App() {
         <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <a
-              href="/"
+              href={import.meta.env.BASE_URL}
               onClick={(e) => {
                 e.preventDefault();
                 applyAll({ q: '', state: null, status: null });

@@ -2,6 +2,7 @@
 
 A fast, high-trust company search web application designed for **FileSure (`filesure.in`)** — built for Indian Chartered Accountants, lawyers, and business owners to look up, disambiguate, and inspect **600 Indian MCA corporate records** with zero backend latency.
 
+> **Live App (GitHub Pages):** [godkunn.github.io/FileSure](https://godkunn.github.io/FileSure/)  
 > **Live Design (Google Stitch):** [FileSure MCA Company Search](https://stitch.google.com/projects/571706958413361460) · Local exports in [`design/stitch/`](./design/stitch/)  
 > **Architecture & System Design:** [`docs/SYSTEM_DESIGN.md`](./docs/SYSTEM_DESIGN.md) · [`PLAN.md`](./PLAN.md)
 
@@ -192,8 +193,16 @@ npm run preview
 
 ---
 
-## Deploying to Vercel
+## Deploying
 
+### GitHub Pages (Automated via GitHub Actions)
+[`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) runs `npm test`, `npm run typecheck`, and `npx vite build --base=/FileSure/` on every push to `main` and publishes `./dist`.
+
+1. In GitHub, open **Settings → Pages → Build and deployment**.
+2. Set **Source** to **GitHub Actions** (do *not* deploy raw source from `main / (root)` or `/src/main.tsx` will 404).
+3. Push to `main` (or trigger **Actions → Deploy to GitHub Pages → Run workflow**).
+
+### Vercel
 1. Import **`https://github.com/Godkunn/FileSure`** into Vercel.
 2. Vercel auto-detects **Vite** (`Build Command: npm run build`, `Output Directory: dist`).
 3. [`vercel.json`](./vercel.json) routes all paths to `index.html` cleanly.
